@@ -5,810 +5,603 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#05070c">
-<title>NEXCRYPT | Cyber Control Center</title>
-
+<title>NEXCRYPT | Cyber-Sicherheitszentrale</title>
 <style>
 :root{
- --bg:#05070c;
- --panel:#0b111c;
- --panel2:#101a29;
- --blue:#00c8ff;
- --red:#ff304f;
- --text:#eaf6ff;
- --muted:#8295a9;
- --border:rgba(0,200,255,.18);
- --green:#19e6a0;
+--bg:#05070c;--panel:#0b111c;--blue:#00c8ff;
+--red:#ff304f;--green:#19e6a0;--text:#eaf6ff;
+--muted:#8295a9;--border:rgba(0,200,255,.2)
 }
 *{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Arial,Helvetica,sans-serif;overflow-x:hidden;
-}
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
- background:
- radial-gradient(ellipse at 15% 10%,rgba(0,145,255,.12),transparent 40%),
- radial-gradient(ellipse at 85% 70%,rgba(255,30,70,.09),transparent 40%);
-}
-body:after{
- content:"";position:fixed;top:-100%;left:0;width:100%;height:100%;
- pointer-events:none;z-index:10;
- background:linear-gradient(transparent,rgba(0,200,255,.025),transparent);
- animation:scan 8s linear infinite;
-}
-@keyframes scan{to{top:120%}}
-@keyframes pulse{50%{opacity:.45}}
-@keyframes glow{50%{box-shadow:0 0 22px rgba(0,200,255,.4)}}
-@keyframes flicker{0%,96%,100%{opacity:1}97%{opacity:.5}}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-header{
- height:75px;position:fixed;top:0;left:0;right:0;z-index:20;
- display:flex;align-items:center;justify-content:space-between;
- padding:0 25px;background:rgba(5,7,12,.94);
- border-bottom:1px solid var(--border);backdrop-filter:blur(15px);
-}
-.logo{
- font-size:25px;font-weight:900;letter-spacing:3px;
- color:white;text-shadow:0 0 12px var(--blue);
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+background:radial-gradient(ellipse at 15% 10%,#007bff20,transparent 40%),
+radial-gradient(ellipse at 85% 70%,#ff304f15,transparent 40%)}
+header{height:72px;position:fixed;top:0;left:0;right:0;z-index:20;
+display:flex;align-items:center;justify-content:space-between;padding:0 24px;
+background:#05070cf2;border-bottom:1px solid var(--border);backdrop-filter:blur(15px)}
+.logo{font-size:24px;font-weight:900;letter-spacing:3px;text-shadow:0 0 12px var(--blue)}
 .logo span{color:var(--blue)}
-.header-right{display:flex;align-items:center;gap:15px}
-.status{font-size:11px;color:var(--green);letter-spacing:1px}
+.header-right{display:flex;align-items:center;gap:18px}
+.status{color:var(--green);font-size:11px;letter-spacing:1px}
 .dot{display:inline-block;width:7px;height:7px;background:var(--green);
- border-radius:50%;box-shadow:0 0 9px var(--green);margin-right:6px}
+border-radius:50%;box-shadow:0 0 9px var(--green);margin-right:7px}
 .clock{font-family:monospace;color:var(--blue)}
-.menu-toggle{
- display:none;background:transparent;color:var(--blue);
- border:1px solid var(--border);padding:9px 13px;border-radius:7px;
- font-size:20px;
-}
-.sidebar{
- position:fixed;top:75px;bottom:0;left:0;width:235px;
- background:rgba(8,13,22,.97);border-right:1px solid var(--border);
- padding:22px 13px;overflow-y:auto;z-index:15;
-}
-.nav-label{
- color:#536b81;font-size:10px;font-weight:bold;
- letter-spacing:2px;margin:18px 10px 9px;
-}
-.nav{
- width:100%;display:flex;align-items:center;gap:12px;
- text-align:left;padding:12px 13px;margin:3px 0;
- background:transparent;border:1px solid transparent;
- color:#9aafc3;border-radius:8px;cursor:pointer;font-size:13px;
- transition:.2s;
-}
-.nav:hover,.nav.active{
- background:rgba(0,200,255,.09);border-color:var(--border);
- color:var(--blue);box-shadow:inset 3px 0 var(--blue);
-}
-.nav .ico{width:20px;font-size:17px;text-align:center}
-.sidebar-bottom{
- margin-top:25px;padding:13px;border:1px solid var(--border);
- border-radius:9px;background:var(--panel);
- font-size:11px;color:var(--muted);line-height:1.7;
-}
-main{margin-left:235px;padding:105px 30px 45px;min-height:100vh}
+.menu-toggle{display:none;background:none;color:var(--blue);
+border:1px solid var(--border);padding:9px 13px;border-radius:7px;font-size:20px}
+.sidebar{position:fixed;top:72px;bottom:0;left:0;width:235px;
+background:#080d16f5;border-right:1px solid var(--border);
+padding:20px 13px;overflow-y:auto;z-index:15}
+.nav-label{color:#536b81;font-size:10px;font-weight:bold;letter-spacing:2px;margin:18px 10px 9px}
+.nav{width:100%;display:flex;align-items:center;gap:12px;text-align:left;
+padding:12px;margin:3px 0;background:transparent;border:1px solid transparent;
+color:#9aafc3;border-radius:8px;cursor:pointer;font-size:13px;transition:.2s}
+.nav:hover,.nav.active{background:#00c8ff12;border-color:var(--border);
+color:var(--blue);box-shadow:inset 3px 0 var(--blue)}
+.nav .ico{width:20px;text-align:center;font-size:17px}
+.sidebar-bottom{margin-top:24px;padding:13px;border:1px solid var(--border);
+border-radius:9px;background:var(--panel);font-size:11px;color:var(--muted);line-height:1.8}
+main{margin-left:235px;padding:100px 28px 40px;min-height:100vh}
 .page{display:none;animation:appear .3s ease}
 .page.active{display:block}
 @keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 .page-title{font-size:27px;margin:0 0 7px;letter-spacing:1px}
-.subtitle{color:var(--muted);font-size:13px;margin-bottom:27px}
-.blue{color:var(--blue)}
-.red{color:var(--red)}
-.green{color:var(--green)}
-.grid{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;
-}
-.card{
- background:linear-gradient(145deg,#101a29,#090e17);
- border:1px solid var(--border);border-radius:12px;
- padding:19px;position:relative;overflow:hidden;
- transition:.25s;min-width:0;
-}
-.card:before{
- content:"";position:absolute;top:0;left:0;width:35%;height:1px;
- background:var(--blue);box-shadow:0 0 12px var(--blue);
-}
-.card:hover{transform:translateY(-3px);border-color:rgba(0,200,255,.55)}
+.subtitle{color:var(--muted);font-size:13px;margin-bottom:25px;line-height:1.6}
+.blue{color:var(--blue)}.red{color:var(--red)}.green{color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{background:linear-gradient(145deg,#101a29,#090e17);
+border:1px solid var(--border);border-radius:12px;padding:19px;
+position:relative;overflow:hidden;transition:.25s;min-width:0}
+.card:before{content:"";position:absolute;top:0;left:0;width:35%;height:1px;
+background:var(--blue);box-shadow:0 0 12px var(--blue)}
+.card:hover{transform:translateY(-3px);border-color:#00c8ff88}
 .card h3{margin:0 0 10px;font-size:14px}
-.card p{color:var(--muted);font-size:12px;line-height:1.6}
-.stat{font-size:28px;font-weight:bold;color:var(--blue);margin:10px 0}
+.card p{color:var(--muted);font-size:12px;line-height:1.7}
+.stat{font-size:27px;font-weight:bold;color:var(--blue);margin:10px 0}
 .stat small{font-size:11px;color:var(--muted);font-weight:normal}
 .action-card{cursor:pointer}
-.action-card .arrow{color:var(--blue);float:right}
-.big-banner{
- border:1px solid rgba(0,200,255,.3);border-radius:13px;
- background:linear-gradient(110deg,rgba(0,120,190,.15),rgba(255,30,70,.07));
- padding:25px;margin-bottom:20px;position:relative;overflow:hidden;
-}
-.big-banner h2{font-size:25px;letter-spacing:2px;margin:0 0 8px}
-.big-banner p{color:var(--muted);font-size:13px}
-.banner-line{
- height:2px;width:100%;margin-top:20px;
- background:linear-gradient(90deg,var(--blue),transparent,var(--red));
- animation:flicker 3s infinite;
-}
+.arrow{float:right;color:var(--blue)}
+.banner{border:1px solid #00c8ff55;border-radius:13px;
+background:linear-gradient(110deg,#0078be22,#ff304f10);
+padding:25px;margin-bottom:20px}
+.banner h2{font-size:25px;letter-spacing:2px;margin:0 0 8px}
+.banner p{color:var(--muted);font-size:13px}
+.banner-line{height:2px;margin-top:20px;
+background:linear-gradient(90deg,var(--blue),transparent,var(--red))}
 .section-heading{margin:27px 0 13px;font-size:14px;letter-spacing:1px}
 .tool-card{max-width:850px}
 .field-label{display:block;color:#9eb4c9;font-size:12px;margin:17px 0 7px}
-input,textarea,select{
- width:100%;padding:13px;background:#050a12;
- color:var(--text);border:1px solid #20354a;border-radius:7px;
- outline:none;font:13px Arial;
-}
+input,textarea{width:100%;padding:13px;background:#050a12;color:var(--text);
+border:1px solid #20354a;border-radius:7px;outline:none;font:13px Arial}
 input:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 9px #00c8ff22}
 textarea{min-height:90px;resize:vertical}
-button{font-family:inherit}
-.btn{
- padding:11px 16px;margin:12px 7px 0 0;border-radius:7px;
- border:1px solid var(--blue);background:rgba(0,200,255,.1);
- color:var(--blue);font-weight:bold;font-size:12px;cursor:pointer;
- transition:.2s;
-}
+.btn{padding:11px 16px;margin:12px 7px 0 0;border-radius:7px;
+border:1px solid var(--blue);background:#00c8ff12;color:var(--blue);
+font-weight:bold;font-size:12px;cursor:pointer;transition:.2s}
 .btn:hover{background:var(--blue);color:#00101a;box-shadow:0 0 15px #00c8ff55}
 .btn.redbtn{border-color:var(--red);color:var(--red);background:#ff304f10}
 .btn.redbtn:hover{background:var(--red);color:white}
-.result{
- margin-top:16px;padding:15px;border:1px solid var(--border);
- background:#050b14;border-radius:8px;min-height:45px;
- color:var(--muted);font-size:13px;line-height:1.7;
- overflow-wrap:anywhere;
-}
+.result{margin-top:16px;padding:15px;border:1px solid var(--border);
+background:#050b14;border-radius:8px;min-height:45px;color:var(--muted);
+font-size:13px;line-height:1.8;overflow-wrap:anywhere}
 .result strong{color:var(--blue)}
 .result.success{border-color:#19e6a066}
 .result.warning{border-color:#ff304f77}
 .mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.mini{
- border:1px solid var(--border);background:#0b1420;border-radius:9px;
- padding:16px;cursor:pointer;color:var(--text);text-align:left;
-}
+.mini{border:1px solid var(--border);background:#0b1420;border-radius:9px;
+padding:16px;cursor:pointer;color:var(--text);text-align:left}
 .mini:hover{border-color:var(--blue);background:#102033}
 .mini b{display:block;color:var(--blue);margin-bottom:7px;font-size:13px}
 .mini span{font-size:11px;color:var(--muted);line-height:1.5}
 .progress{height:7px;background:#172536;border-radius:8px;margin-top:12px;overflow:hidden}
 .progress div{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--blue));transition:.4s}
-.terminal{
- background:#020509;border:1px solid #17405b;border-radius:10px;
- padding:17px;height:330px;overflow:auto;font:12px/1.8 monospace;
- color:#9eb4c9;
-}
-.terminal .prompt{color:var(--green)}
+.terminal{background:#020509;border:1px solid #17405b;border-radius:10px;
+padding:17px;height:330px;overflow:auto;font:12px/1.8 monospace;color:#9eb4c9}
 .terminal-input{display:flex;gap:8px;margin-top:12px}
 .terminal-input input{font-family:monospace}
 .log-row{padding:10px 0;border-bottom:1px solid #162334;font-size:12px;color:#a8b8c8}
 .log-row span{color:var(--blue);margin-right:9px;font-family:monospace}
-.network{
- height:190px;position:relative;overflow:hidden;
- border:1px solid var(--border);border-radius:9px;
- background:radial-gradient(circle,#10253a,#050a12);
-}
-.node{
- position:absolute;width:13px;height:13px;border-radius:50%;
- background:var(--blue);box-shadow:0 0 13px var(--blue);
- animation:pulse 1.5s infinite;
-}
-.node:nth-child(1){top:25%;left:20%}
-.node:nth-child(2){top:65%;left:35%}
-.node:nth-child(3){top:25%;left:75%}
-.node:nth-child(4){top:70%;left:80%}
+.network{height:190px;position:relative;overflow:hidden;border:1px solid var(--border);
+border-radius:9px;background:radial-gradient(circle,#10253a,#050a12)}
+.node{position:absolute;width:13px;height:13px;border-radius:50%;background:var(--blue);
+box-shadow:0 0 13px var(--blue);animation:pulse 1.5s infinite}
+.node:nth-child(1){top:25%;left:20%}.node:nth-child(2){top:65%;left:35%}
+.node:nth-child(3){top:25%;left:75%}.node:nth-child(4){top:70%;left:80%}
 .node:nth-child(5){top:47%;left:52%;background:var(--red);box-shadow:0 0 13px var(--red)}
 .network svg{position:absolute;width:100%;height:100%;inset:0}
 .line{stroke:#00c8ff88;stroke-width:1.5;stroke-dasharray:6 6;animation:dash 2s linear infinite}
 @keyframes dash{to{stroke-dashoffset:-24}}
-.footer{color:#536b81;text-align:center;font-size:10px;margin-top:50px;letter-spacing:1px}
-.tag{display:inline-block;padding:5px 8px;border-radius:4px;background:#00c8ff13;color:var(--blue);font-size:10px;margin:3px}
+.tag{display:inline-block;padding:5px 8px;border-radius:4px;
+background:#00c8ff13;color:var(--blue);font-size:10px;margin:3px}
 .quiz-option{display:block;width:100%;text-align:left;margin:8px 0;padding:13px;
- border:1px solid var(--border);background:#09121e;color:var(--text);
- border-radius:7px;cursor:pointer}
+border:1px solid var(--border);background:#09121e;color:var(--text);
+border-radius:7px;cursor:pointer}
 .quiz-option:hover{border-color:var(--blue)}
-.hidden{display:none!important}
-@media(max-width:900px){
- .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+.footer{color:#536b81;text-align:center;font-size:10px;margin-top:50px;letter-spacing:1px}
+@keyframes pulse{50%{opacity:.45}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){
- header{height:65px;padding:0 14px}
- .logo{font-size:20px}
- .status{display:none}
- .menu-toggle{display:block}
- .sidebar{
-  top:65px;width:260px;transform:translateX(-105%);
-  transition:.25s;box-shadow:10px 0 35px #0008;
- }
- .sidebar.open{transform:translateX(0)}
- main{margin-left:0;padding:90px 15px 35px}
- .grid{grid-template-columns:1fr}
- .mini-grid{grid-template-columns:1fr}
- .page-title{font-size:23px}
- .big-banner h2{font-size:21px}
+header{height:65px;padding:0 14px}.logo{font-size:20px}
+.status{display:none}.menu-toggle{display:block}
+.sidebar{top:65px;width:260px;transform:translateX(-105%);
+transition:.25s;box-shadow:10px 0 35px #0008}
+.sidebar.open{transform:translateX(0)}
+main{margin-left:0;padding:90px 15px 35px}
+.grid,.mini-grid{grid-template-columns:1fr}
+.page-title{font-size:23px}
 }
 </style>
 </head>
-
 <body>
 <header>
- <div class="logo">NEX<span>CRYPT</span></div>
- <div class="header-right">
-  <div class="status"><i class="dot"></i>SYSTEM ONLINE</div>
-  <div class="clock" id="clock">00:00:00</div>
-  <button class="menu-toggle" onclick="toggleMenu()">☰</button>
- </div>
+<div class="logo">NEX<span>CRYPT</span></div>
+<div class="header-right">
+<div class="status"><i class="dot"></i>SYSTEM ONLINE</div>
+<div class="clock" id="clock">00:00:00</div>
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+</div>
 </header>
 
 <aside class="sidebar" id="sidebar">
- <div class="nav-label">MAIN CONTROL</div>
- <button class="nav active" data-page="dashboard"><span class="ico">◈</span> Dashboard</button>
- <button class="nav" data-page="activity"><span class="ico">▤</span> Activity Log</button>
-
- <div class="nav-label">CYBER TOOLS</div>
- <button class="nav" data-page="ip"><span class="ico">⌘</span> IP Analyzer</button>
- <button class="nav" data-page="password"><span class="ico">▣</span> Password Lab</button>
- <button class="nav" data-page="website"><span class="ico">◎</span> Website Analyzer</button>
- <button class="nav" data-page="encryption"><span class="ico">⬡</span> Encryption Lab</button>
- <button class="nav" data-page="terminal"><span class="ico">>_</span> Cyber Terminal</button>
- <button class="nav" data-page="network"><span class="ico">⌁</span> Network Monitor</button>
-
- <div class="nav-label">DEVICE SECURITY</div>
- <button class="nav" data-page="iphone"><span class="ico">▯</span> iPhone Security</button>
- <button class="nav" data-page="android"><span class="ico">▣</span> Android Security</button>
-
- <div class="nav-label">LEARNING</div>
- <button class="nav" data-page="academy"><span class="ico">✦</span> Security Academy</button>
-
- <div class="sidebar-bottom">
-  <div class="green">● ALL SYSTEMS READY</div>
-  NEXCRYPT EDUCATION MODE<br>
-  Version 2.0.0
- </div>
+<div class="nav-label">HAUPTMENÜ</div>
+<button class="nav active" data-page="dashboard">◈ Kontrollzentrum</button>
+<button class="nav" data-page="activity">▤ Aktivitätsprotokoll</button>
+<div class="nav-label">CYBER-WERKZEUGE</div>
+<button class="nav" data-page="ip">⌘ IP-Analyse</button>
+<button class="nav" data-page="password">▣ Passwort-Labor</button>
+<button class="nav" data-page="website">◎ Webseiten-Prüfung</button>
+<button class="nav" data-page="encryption">⬡ Verschlüsselungs-Labor</button>
+<button class="nav" data-page="terminal">>_ Cyber-Terminal</button>
+<button class="nav" data-page="network">⌁ Netzwerk-Monitor</button>
+<div class="nav-label">GERÄTESICHERHEIT</div>
+<button class="nav" data-page="iphone">▯ iPhone-Sicherheit</button>
+<button class="nav" data-page="android">▣ Android-Sicherheit</button>
+<div class="nav-label">WISSEN</div>
+<button class="nav" data-page="academy">✦ Sicherheits-Akademie</button>
+<div class="sidebar-bottom">
+<div class="green">● ALLE SYSTEME BEREIT</div>
+NEXCRYPT LERNMODUS<br>Version 3.0
+</div>
 </aside>
 
 <main>
-
-<!-- DASHBOARD -->
 <section class="page active" id="dashboard">
- <div class="big-banner">
-  <h2>CYBER <span class="blue">CONTROL CENTER</span></h2>
-  <p>Welcome to NEXCRYPT. Your digital security workspace.</p>
-  <span class="tag">SECURITY TOOLS</span>
-  <span class="tag">LEARNING MODE</span>
-  <span class="tag">LOCAL DEMO</span>
-  <div class="banner-line"></div>
- </div>
-
- <div class="grid">
-  <div class="card">
-   <h3>◈ SYSTEM STATUS</h3>
-   <div class="stat green">ONLINE</div>
-   <p>NEXCRYPT is running in your browser.</p>
-  </div>
-  <div class="card">
-   <h3>▤ SECURITY CHECKS</h3>
-   <div class="stat" id="checkCount">0</div>
-   <p>Checks performed in this session.</p>
-  </div>
-  <div class="card">
-   <h3>⌁ ACTIVITY EVENTS</h3>
-   <div class="stat" id="eventCount">0</div>
-   <p>Actions recorded in your local activity log.</p>
-  </div>
- </div>
-
- <h3 class="section-heading">QUICK ACCESS</h3>
- <div class="grid">
-  <div class="card action-card" onclick="showPage('ip')">
-   <span class="arrow">↗</span><h3>⌘ IP ANALYZER</h3>
-   <p>Check an IPv4 address and understand its address range.</p>
-  </div>
-  <div class="card action-card" onclick="showPage('password')">
-   <span class="arrow">↗</span><h3>▣ PASSWORD LAB</h3>
-   <p>Test password strength and create a secure random password.</p>
-  </div>
-  <div class="card action-card" onclick="showPage('website')">
-   <span class="arrow">↗</span><h3>◎ WEBSITE ANALYZER</h3>
-   <p>Analyze a URL and check whether it uses HTTPS.</p>
-  </div>
-  <div class="card action-card" onclick="showPage('encryption')">
-   <span class="arrow">↗</span><h3>⬡ ENCRYPTION LAB</h3>
-   <p>Experiment with Base64 and SHA-256.</p>
-  </div>
-  <div class="card action-card" onclick="showPage('terminal')">
-   <span class="arrow">↗</span><h3> >_ CYBER TERMINAL</h3>
-   <p>Explore the simulated command terminal.</p>
-  </div>
-  <div class="card action-card" onclick="showPage('network')">
-   <span class="arrow">↗</span><h3>⌁ NETWORK MONITOR</h3>
-   <p>Explore a simulated network visualization.</p>
-  </div>
- </div>
-
- <h3 class="section-heading">DEVICE SECURITY</h3>
- <div class="grid">
-  <div class="card action-card" onclick="showPage('iphone')">
-   <h3>▯ iPHONE SECURITY</h3><p>Interactive iPhone security guide and checklist.</p>
-  </div>
-  <div class="card action-card" onclick="showPage('android')">
-   <h3>▣ ANDROID SECURITY</h3><p>Interactive Android security guide and checklist.</p>
-  </div>
-  <div class="card action-card" onclick="showPage('academy')">
-   <h3>✦ SECURITY ACADEMY</h3><p>Test your knowledge with cybersecurity questions.</p>
-  </div>
- </div>
+<div class="banner">
+<h2>CYBER-<span class="blue">KONTROLLZENTRUM</span></h2>
+<p>Willkommen bei NEXCRYPT. Deine digitale Sicherheitszentrale.</p>
+<span class="tag">SICHERHEITSWERKZEUGE</span>
+<span class="tag">LERNMODUS</span>
+<span class="tag">LOKALE DEMO</span>
+<div class="banner-line"></div>
+</div>
+<div class="grid">
+<div class="card"><h3>◈ SYSTEMSTATUS</h3><div class="stat green">ONLINE</div><p>NEXCRYPT läuft in deinem Browser.</p></div>
+<div class="card"><h3>▤ SICHERHEITSCHECKS</h3><div class="stat" id="checkCount">0</div><p>Durchgeführte Prüfungen.</p></div>
+<div class="card"><h3>⌁ AKTIVITÄTEN</h3><div class="stat" id="eventCount">0</div><p>Aktionen in dieser Sitzung.</p></div>
+</div>
+<h3 class="section-heading">SCHNELLZUGRIFF</h3>
+<div class="grid">
+<div class="card action-card" onclick="showPage('ip')"><span class="arrow">↗</span><h3>⌘ IP-ANALYSE</h3><p>Prüfe IPv4-Adressen und lerne Adressbereiche kennen.</p></div>
+<div class="card action-card" onclick="showPage('password')"><span class="arrow">↗</span><h3>▣ PASSWORT-LABOR</h3><p>Teste die Stärke von Beispielpasswörtern.</p></div>
+<div class="card action-card" onclick="showPage('website')"><span class="arrow">↗</span><h3>◎ WEBSEITEN-PRÜFUNG</h3><p>Prüfe Webseitenadressen und HTTPS.</p></div>
+<div class="card action-card" onclick="showPage('encryption')"><span class="arrow">↗</span><h3>⬡ VERSCHLÜSSELUNGS-LABOR</h3><p>Experimentiere mit Base64 und SHA-256.</p></div>
+<div class="card action-card" onclick="showPage('terminal')"><span class="arrow">↗</span><h3>>_ CYBER-TERMINAL</h3><p>Entdecke interaktive Lernbefehle.</p></div>
+<div class="card action-card" onclick="showPage('network')"><span class="arrow">↗</span><h3>⌁ NETZWERK-MONITOR</h3><p>Erkunde eine simulierte Netzwerkansicht.</p></div>
+</div>
+<h3 class="section-heading">GERÄTESICHERHEIT</h3>
+<div class="grid">
+<div class="card action-card" onclick="showPage('iphone')"><h3>▯ IPHONE-SICHERHEIT</h3><p>Interaktive Sicherheitsanleitung und Checkliste.</p></div>
+<div class="card action-card" onclick="showPage('android')"><h3>▣ ANDROID-SICHERHEIT</h3><p>Interaktive Sicherheitsanleitung und Checkliste.</p></div>
+<div class="card action-card" onclick="showPage('academy')"><h3>✦ SICHERHEITS-AKADEMIE</h3><p>Teste dein Wissen mit Cybersecurity-Fragen.</p></div>
+</div>
 </section>
 
-<!-- IP ANALYZER -->
 <section class="page" id="ip">
- <h1 class="page-title">IP <span class="blue">ANALYZER</span></h1>
- <p class="subtitle">IPv4 format validation and address classification.</p>
- <div class="card tool-card">
-  <h3>⌘ IPv4 ADDRESS CHECK</h3>
-  <label class="field-label">Enter an IPv4 address</label>
-  <input id="ipInput" placeholder="Example: 192.168.1.1">
-  <button class="btn" onclick="analyzeIP()">ANALYZE ADDRESS</button>
-  <button class="btn redbtn" onclick="clearResult('ipResult','ipInput')">CLEAR</button>
-  <div class="result" id="ipResult">Waiting for input...</div>
- </div>
- <p class="subtitle">This tool checks the address format and common address ranges. It does not locate people or scan networks.</p>
+<h1 class="page-title">IP-<span class="blue">ANALYSE</span></h1>
+<p class="subtitle">Prüfung des IPv4-Formats und Einordnung von Adressbereichen.</p>
+<div class="card tool-card">
+<h3>⌘ IPV4-ADRESSPRÜFUNG</h3>
+<label class="field-label">IPv4-Adresse eingeben</label>
+<input id="ipInput" placeholder="Beispiel: 192.168.1.1">
+<button class="btn" onclick="analyzeIP()">ADRESSE ANALYSIEREN</button>
+<button class="btn redbtn" onclick="clearResult('ipResult','ipInput')">LÖSCHEN</button>
+<div class="result" id="ipResult">Warte auf Eingabe ...</div>
+</div>
+<p class="subtitle">Dieses Werkzeug prüft nur Format und Adressbereich. Es ortet keine Personen und scannt keine Netzwerke.</p>
 </section>
 
-<!-- PASSWORD LAB -->
 <section class="page" id="password">
- <h1 class="page-title">PASSWORD <span class="blue">LAB</span></h1>
- <p class="subtitle">Learn about strong passwords. Only use test passwords here, never your real password.</p>
- <div class="card tool-card">
-  <h3>▣ PASSWORD STRENGTH TEST</h3>
-  <label class="field-label">Enter a test password</label>
-  <input id="pwInput" type="password" placeholder="Enter a test password">
-  <button class="btn" onclick="togglePassword()">SHOW / HIDE</button>
-  <button class="btn" onclick="checkPassword()">CHECK STRENGTH</button>
-  <div class="progress"><div id="pwBar"></div></div>
-  <div class="result" id="pwResult">Your result will appear here.</div>
-  <hr style="border-color:#172536;margin:24px 0">
-  <h3>RANDOM PASSWORD GENERATOR</h3>
-  <p>Creates a random example password locally in your browser.</p>
-  <label class="field-label">Password length</label>
-  <input id="pwLength" type="number" min="12" max="40" value="20">
-  <button class="btn" onclick="generatePassword()">GENERATE PASSWORD</button>
-  <div class="result" id="generated">Your generated password will appear here.</div>
-  <button class="btn" onclick="copyGenerated()">COPY PASSWORD</button>
- </div>
+<h1 class="page-title">PASSWORT-<span class="blue">LABOR</span></h1>
+<p class="subtitle">Lerne, wie sichere Passwörter aufgebaut sind. Verwende hier niemals dein echtes Passwort.</p>
+<div class="card tool-card">
+<h3>▣ PASSWORT-STÄRKE TESTEN</h3>
+<label class="field-label">Beispielpasswort eingeben</label>
+<input id="pwInput" type="password" placeholder="Ein Testpasswort eingeben">
+<button class="btn" onclick="togglePassword()">ANZEIGEN / VERBERGEN</button>
+<button class="btn" onclick="checkPassword()">STÄRKE PRÜFEN</button>
+<div class="progress"><div id="pwBar"></div></div>
+<div class="result" id="pwResult">Dein Ergebnis erscheint hier.</div>
+<hr style="border-color:#172536;margin:24px 0">
+<h3>ZUFÄLLIGES PASSWORT ERSTELLEN</h3>
+<p>Erstellt ein zufälliges Beispielpasswort direkt im Browser.</p>
+<label class="field-label">Passwortlänge</label>
+<input id="pwLength" type="number" min="12" max="40" value="20">
+<button class="btn" onclick="generatePassword()">PASSWORT ERSTELLEN</button>
+<div class="result" id="generated">Dein Passwort erscheint hier.</div>
+<button class="btn" onclick="copyGenerated()">PASSWORT KOPIEREN</button>
+</div>
 </section>
 
-<!-- WEBSITE ANALYZER -->
 <section class="page" id="website">
- <h1 class="page-title">WEBSITE <span class="blue">ANALYZER</span></h1>
- <p class="subtitle">Check URL structure and basic website security signals.</p>
- <div class="card tool-card">
-  <h3>◎ URL ANALYSIS</h3>
-  <label class="field-label">Website address</label>
-  <input id="urlInput" placeholder="https://example.com">
-  <button class="btn" onclick="analyzeWebsite()">ANALYZE WEBSITE</button>
-  <div class="result" id="urlResult">Waiting for URL...</div>
-  <p>Note: This does not perform a vulnerability scan or contact the website. HTTPS protects the connection but does not automatically mean a website is trustworthy.</p>
- </div>
+<h1 class="page-title">WEBSEITEN-<span class="blue">PRÜFUNG</span></h1>
+<p class="subtitle">Untersuche den Aufbau einer Internetadresse und erkenne grundlegende Sicherheitsmerkmale.</p>
+<div class="card tool-card">
+<h3>◎ INTERNETADRESSE ANALYSIEREN</h3>
+<label class="field-label">Webseitenadresse eingeben</label>
+<input id="urlInput" placeholder="https://beispiel.de">
+<button class="btn" onclick="analyzeWebsite()">WEBSEITE ANALYSIEREN</button>
+<div class="result" id="urlResult">Warte auf Eingabe ...</div>
+<p>Hinweis: Dies ist keine echte Schwachstellenprüfung. HTTPS schützt die Verbindung, garantiert aber nicht, dass eine Webseite vertrauenswürdig ist.</p>
+</div>
 </section>
 
-<!-- ENCRYPTION -->
 <section class="page" id="encryption">
- <h1 class="page-title">ENCRYPTION <span class="blue">LAB</span></h1>
- <p class="subtitle">Learn about encoding and cryptographic hashes.</p>
- <div class="card tool-card">
-  <h3>⬡ BASE64 ENCODER / DECODER</h3>
-  <label class="field-label">Text</label>
-  <textarea id="baseInput" placeholder="Enter example text..."></textarea>
-  <button class="btn" onclick="encodeBase64()">ENCODE</button>
-  <button class="btn" onclick="decodeBase64()">DECODE</button>
-  <div class="result" id="baseResult">Output appears here.</div>
-  <p>Base64 is encoding, not encryption. It does not protect secrets.</p>
-  <hr style="border-color:#172536;margin:24px 0">
-  <h3>SHA-256 HASH GENERATOR</h3>
-  <label class="field-label">Example text</label>
-  <input id="hashInput" placeholder="Enter text to hash">
-  <button class="btn" onclick="makeHash()">GENERATE SHA-256</button>
-  <div class="result" id="hashResult">Hash appears here.</div>
-  <p>A hash is a one-way fingerprint of data, not a way to encrypt and decrypt it.</p>
- </div>
+<h1 class="page-title">VERSCHLÜSSELUNGS-<span class="blue">LABOR</span></h1>
+<p class="subtitle">Lerne den Unterschied zwischen Kodierung und kryptografischen Hashes kennen.</p>
+<div class="card tool-card">
+<h3>⬡ BASE64 KODIEREN / DEKODIEREN</h3>
+<label class="field-label">Text eingeben</label>
+<textarea id="baseInput" placeholder="Beispieltext eingeben ..."></textarea>
+<button class="btn" onclick="encodeBase64()">KODIEREN</button>
+<button class="btn" onclick="decodeBase64()">DEKODIEREN</button>
+<div class="result" id="baseResult">Ergebnis erscheint hier.</div>
+<p>Base64 ist eine Kodierung und keine Verschlüsselung. Sie schützt keine Geheimnisse.</p>
+<hr style="border-color:#172536;margin:24px 0">
+<h3>SHA-256 HASH ERSTELLEN</h3>
+<label class="field-label">Beispieltext</label>
+<input id="hashInput" placeholder="Text zum Hashen eingeben">
+<button class="btn" onclick="makeHash()">SHA-256 ERSTELLEN</button>
+<div class="result" id="hashResult">Hash erscheint hier.</div>
+<p>Ein Hash ist ein digitaler Daten-Fingerabdruck. Er kann nicht einfach wieder entschlüsselt werden.</p>
+</div>
 </section>
 
-<!-- TERMINAL -->
 <section class="page" id="terminal">
- <h1 class="page-title">CYBER <span class="blue">TERMINAL</span></h1>
- <p class="subtitle">A simulated terminal for learning. No real system commands are executed.</p>
- <div class="card tool-card">
-  <div class="terminal" id="terminalOutput">
-   <div style="color:#00c8ff">NEXCRYPT TERMINAL v2.0</div>
-   <div>Educational simulation environment.</div>
-   <div>Type <span class="green">help</span> to see available commands.</div>
-   <div>----------------------------------------</div>
-  </div>
-  <div class="terminal-input">
-   <input id="terminalInput" placeholder="Enter command..." onkeydown="if(event.key==='Enter')runCommand()">
-   <button class="btn" onclick="runCommand()">RUN</button>
-  </div>
-  <div class="result">Available commands: help, about, status, tools, security, date, clear</div>
- </div>
+<h1 class="page-title">CYBER-<span class="blue">TERMINAL</span></h1>
+<p class="subtitle">Ein simuliertes Terminal zum Lernen. Es werden keine echten Systembefehle ausgeführt.</p>
+<div class="card tool-card">
+<div class="terminal" id="terminalOutput">
+<div style="color:#00c8ff">NEXCRYPT TERMINAL v3.0</div>
+<div>Simulierte Lernumgebung.</div>
+<div>Gib <span class="green">hilfe</span> ein, um Befehle zu sehen.</div>
+<div>----------------------------------------</div>
+</div>
+<div class="terminal-input">
+<input id="terminalInput" placeholder="Befehl eingeben ..." onkeydown="if(event.key==='Enter')runCommand()">
+<button class="btn" onclick="runCommand()">AUSFÜHREN</button>
+</div>
+<div class="result">Befehle: hilfe, info, status, werkzeuge, sicherheit, datum, leeren</div>
+</div>
 </section>
 
-<!-- NETWORK -->
 <section class="page" id="network">
- <h1 class="page-title">NETWORK <span class="blue">MONITOR</span></h1>
- <p class="subtitle">A visual network demonstration with simulated activity.</p>
- <div class="card">
-  <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-   <h3>⌁ NETWORK TOPOLOGY</h3>
-   <span class="tag green" id="networkStatus">DEMO READY</span>
-  </div>
-  <div class="network">
-   <svg viewBox="0 0 500 190" preserveAspectRatio="none">
-    <line class="line" x1="100" y1="50" x2="260" y2="95"/>
-    <line class="line" x1="170" y1="135" x2="260" y2="95"/>
-    <line class="line" x1="260" y1="95" x2="390" y2="50"/>
-    <line class="line" x1="260" y1="95" x2="400" y2="140"/>
-   </svg>
-   <div class="node"></div><div class="node"></div>
-   <div class="node"></div><div class="node"></div><div class="node"></div>
-  </div>
-  <button class="btn" onclick="networkDemo()">RUN NETWORK DEMO</button>
-  <button class="btn redbtn" onclick="stopNetwork()">STOP DEMO</button>
-  <div class="result" id="networkResult">Demo is ready. Press RUN NETWORK DEMO.</div>
- </div>
- <div class="grid" style="margin-top:15px">
-  <div class="card"><h3>CONNECTED NODES</h3><div class="stat">05</div><p>Illustrative demo nodes.</p></div>
-  <div class="card"><h3>TRAFFIC</h3><div class="stat" id="traffic">0 KB</div><p>Simulated traffic counter.</p></div>
-  <div class="card"><h3>DEMO STATUS</h3><div class="stat green" id="demoState">IDLE</div><p>No real network monitoring.</p></div>
- </div>
+<h1 class="page-title">NETZWERK-<span class="blue">MONITOR</span></h1>
+<p class="subtitle">Eine visuelle Netzwerk-Demonstration mit simulierten Aktivitäten.</p>
+<div class="card">
+<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+<h3>⌁ NETZWERKÜBERSICHT</h3><span class="tag green" id="networkStatus">DEMO BEREIT</span>
+</div>
+<div class="network">
+<svg viewBox="0 0 500 190" preserveAspectRatio="none">
+<line class="line" x1="100" y1="50" x2="260" y2="95"/>
+<line class="line" x1="170" y1="135" x2="260" y2="95"/>
+<line class="line" x1="260" y1="95" x2="390" y2="50"/>
+<line class="line" x1="260" y1="95" x2="400" y2="140"/>
+</svg>
+<div class="node"></div><div class="node"></div><div class="node"></div><div class="node"></div><div class="node"></div>
+</div>
+<button class="btn" onclick="networkDemo()">NETZWERK-DEMO STARTEN</button>
+<button class="btn redbtn" onclick="stopNetwork()">DEMO STOPPEN</button>
+<div class="result" id="networkResult">Die Demo ist bereit.</div>
+</div>
+<div class="grid" style="margin-top:15px">
+<div class="card"><h3>VERBUNDENE KNOTEN</h3><div class="stat">05</div><p>Beispielhafte Demo-Knoten.</p></div>
+<div class="card"><h3>DATENVERKEHR</h3><div class="stat" id="traffic">0 KB</div><p>Simulierter Datenverkehr.</p></div>
+<div class="card"><h3>DEMO-STATUS</h3><div class="stat green" id="demoState">INAKTIV</div><p>Keine echte Netzwerküberwachung.</p></div>
+</div>
 </section>
 
-<!-- IPHONE -->
 <section class="page" id="iphone">
- <h1 class="page-title">iPHONE <span class="blue">SECURITY</span></h1>
- <p class="subtitle">Interactive guide to protecting your Apple device.</p>
- <div class="big-banner">
-  <h2>APPLE DEVICE <span class="blue">PROTECTION</span></h2>
-  <p>Learn how to keep your iPhone secure and your personal information private.</p>
- </div>
- <div class="mini-grid">
-  <button class="mini" onclick="phoneCheck('iphone','lock')"><b>▣ PASSCODE SECURITY</b><span>Learn why a strong device passcode matters.</span></button>
-  <button class="mini" onclick="phoneCheck('iphone','updates')"><b>↻ SOFTWARE UPDATES</b><span>Learn how updates help protect your device.</span></button>
-  <button class="mini" onclick="phoneCheck('iphone','face')"><b>◉ FACE ID</b><span>Understand biometric security.</span></button>
-  <button class="mini" onclick="phoneCheck('iphone','privacy')"><b>◇ PRIVACY</b><span>Review app permissions and privacy.</span></button>
-  <button class="mini" onclick="phoneCheck('iphone','icloud')"><b>☁ ICLOUD</b><span>Learn about account and backup protection.</span></button>
-  <button class="mini" onclick="phoneCheck('iphone','lost')"><b>⌖ FIND MY</b><span>Learn about lost-device protection.</span></button>
- </div>
- <button class="btn" onclick="runPhoneChecklist('iphone')">START INTERACTIVE SECURITY CHECK</button>
- <div class="result" id="iphoneResult">Choose a topic or start the security check.</div>
- <p class="subtitle">This is an educational checklist. The website cannot inspect your actual iPhone settings.</p>
+<h1 class="page-title">IPHONE-<span class="blue">SICHERHEIT</span></h1>
+<p class="subtitle">Interaktive Anleitung zum Schutz deines Apple-Geräts.</p>
+<div class="banner"><h2>APPLE-GERÄTESCHUTZ</h2><p>Schütze dein iPhone und deine persönlichen Daten.</p></div>
+<div class="mini-grid">
+<button class="mini" onclick="phoneCheck('iphone','lock')"><b>▣ CODE-SCHUTZ</b><span>Warum ein sicherer Gerätecode wichtig ist.</span></button>
+<button class="mini" onclick="phoneCheck('iphone','updates')"><b>↻ SOFTWARE-UPDATES</b><span>Warum Aktualisierungen wichtig sind.</span></button>
+<button class="mini" onclick="phoneCheck('iphone','face')"><b>◉ FACE ID</b><span>Biometrische Sicherheit verstehen.</span></button>
+<button class="mini" onclick="phoneCheck('iphone','privacy')"><b>◇ DATENSCHUTZ</b><span>App-Berechtigungen überprüfen.</span></button>
+<button class="mini" onclick="phoneCheck('iphone','icloud')"><b>☁ ICLOUD</b><span>Apple-Konto und Backups schützen.</span></button>
+<button class="mini" onclick="phoneCheck('iphone','lost')"><b>⌖ WO IST?</b><span>Schutz bei verlorenen Geräten.</span></button>
+</div>
+<button class="btn" onclick="runPhoneChecklist('iphone')">SICHERHEITSCHECK STARTEN</button>
+<div class="result" id="iphoneResult">Wähle ein Thema oder starte den Sicherheitscheck.</div>
+<p class="subtitle">Dies ist eine Lern-Checkliste. Die Webseite kann deine echten iPhone-Einstellungen nicht auslesen.</p>
 </section>
 
-<!-- ANDROID -->
 <section class="page" id="android">
- <h1 class="page-title">ANDROID <span class="blue">SECURITY</span></h1>
- <p class="subtitle">Interactive guide to protecting your Android device.</p>
- <div class="big-banner">
-  <h2>ANDROID DEVICE <span class="blue">PROTECTION</span></h2>
-  <p>Understand device security, privacy, updates and safe app installation.</p>
- </div>
- <div class="mini-grid">
-  <button class="mini" onclick="phoneCheck('android','lock')"><b>▣ SCREEN LOCK</b><span>Learn about secure screen locks.</span></button>
-  <button class="mini" onclick="phoneCheck('android','updates')"><b>↻ SYSTEM UPDATES</b><span>Understand why updates matter.</span></button>
-  <button class="mini" onclick="phoneCheck('android','apps')"><b>◇ APP PERMISSIONS</b><span>Review app access to your data.</span></button>
-  <button class="mini" onclick="phoneCheck('android','play')"><b>⬡ APP SAFETY</b><span>Learn about trusted app sources.</span></button>
-  <button class="mini" onclick="phoneCheck('android','account')"><b>☁ ACCOUNT SECURITY</b><span>Protect your Google account.</span></button>
-  <button class="mini" onclick="phoneCheck('android','find')"><b>⌖ FIND DEVICE</b><span>Learn about finding a lost device.</span></button>
- </div>
- <button class="btn" onclick="runPhoneChecklist('android')">START INTERACTIVE SECURITY CHECK</button>
- <div class="result" id="androidResult">Choose a topic or start the security check.</div>
- <p class="subtitle">This is an educational checklist. The website cannot inspect or change your actual Android settings.</p>
+<h1 class="page-title">ANDROID-<span class="blue">SICHERHEIT</span></h1>
+<p class="subtitle">Interaktive Anleitung zum Schutz deines Android-Geräts.</p>
+<div class="banner"><h2>ANDROID-GERÄTESCHUTZ</h2><p>Schütze dein Smartphone, deine Konten und deine Daten.</p></div>
+<div class="mini-grid">
+<button class="mini" onclick="phoneCheck('android','lock')"><b>▣ BILDSCHIRMSPERRE</b><span>Sichere Bildschirmsperren verstehen.</span></button>
+<button class="mini" onclick="phoneCheck('android','updates')"><b>↻ SYSTEM-UPDATES</b><span>Warum Aktualisierungen wichtig sind.</span></button>
+<button class="mini" onclick="phoneCheck('android','apps')"><b>◇ APP-BERECHTIGUNGEN</b><span>Zugriffsrechte deiner Apps prüfen.</span></button>
+<button class="mini" onclick="phoneCheck('android','play')"><b>⬡ APP-SICHERHEIT</b><span>Vertrauenswürdige Apps erkennen.</span></button>
+<button class="mini" onclick="phoneCheck('android','account')"><b>☁ KONTO-SICHERHEIT</b><span>Dein Google-Konto schützen.</span></button>
+<button class="mini" onclick="phoneCheck('android','find')"><b>⌖ GERÄT FINDEN</b><span>Funktionen für verlorene Geräte.</span></button>
+</div>
+<button class="btn" onclick="runPhoneChecklist('android')">SICHERHEITSCHECK STARTEN</button>
+<div class="result" id="androidResult">Wähle ein Thema oder starte den Sicherheitscheck.</div>
+<p class="subtitle">Dies ist eine Lern-Checkliste. Die Webseite kann deine Android-Einstellungen nicht auslesen oder verändern.</p>
 </section>
 
-<!-- ACADEMY -->
 <section class="page" id="academy">
- <h1 class="page-title">SECURITY <span class="blue">ACADEMY</span></h1>
- <p class="subtitle">Train your cybersecurity knowledge.</p>
- <div class="card tool-card">
-  <span class="tag">QUIZ MODE</span>
-  <h3 id="quizTitle" style="margin-top:17px">QUESTION 1</h3>
-  <div id="quizQuestion" style="font-size:17px;margin:20px 0">What does HTTPS help protect?</div>
-  <div id="quizOptions"></div>
-  <div class="result" id="quizResult">Choose an answer to continue.</div>
-  <button class="btn" onclick="nextQuestion()">NEXT QUESTION</button>
-  <div class="stat" id="quizScore">0 <small>correct answers</small></div>
- </div>
- <h3 class="section-heading">CYBERSECURITY BASICS</h3>
- <div class="grid">
-  <div class="card"><h3 class="blue">PHISHING</h3><p>Fake messages and websites designed to trick people into sharing information.</p></div>
-  <div class="card"><h3 class="blue">MALWARE</h3><p>Software designed to harm, disrupt or gain unauthorized access to systems.</p></div>
-  <div class="card"><h3 class="blue">2FA</h3><p>Two-factor authentication adds another layer of account protection.</p></div>
- </div>
+<h1 class="page-title">SICHERHEITS-<span class="blue">AKADEMIE</span></h1>
+<p class="subtitle">Trainiere dein Wissen über digitale Sicherheit.</p>
+<div class="card tool-card">
+<span class="tag">QUIZ-MODUS</span>
+<h3 id="quizTitle" style="margin-top:17px">FRAGE 1</h3>
+<div id="quizQuestion" style="font-size:17px;margin:20px 0">Was schützt HTTPS?</div>
+<div id="quizOptions"></div>
+<div class="result" id="quizResult">Wähle eine Antwort.</div>
+<button class="btn" onclick="nextQuestion()">NÄCHSTE FRAGE</button>
+<div class="stat" id="quizScore">0 <small>richtige Antworten</small></div>
+</div>
+<h3 class="section-heading">CYBERSICHERHEITS-GRUNDLAGEN</h3>
+<div class="grid">
+<div class="card"><h3 class="blue">PHISHING</h3><p>Gefälschte Nachrichten und Webseiten, die versuchen, Menschen zur Preisgabe von Daten zu bewegen.</p></div>
+<div class="card"><h3 class="blue">SCHADSOFTWARE</h3><p>Programme, die Systeme schädigen, stören oder unbefugten Zugriff ermöglichen.</p></div>
+<div class="card"><h3 class="blue">ZWEI-FAKTOR-ANMELDUNG</h3><p>Eine zusätzliche Sicherheitsstufe für deine Konten.</p></div>
+</div>
 </section>
 
-<!-- ACTIVITY -->
 <section class="page" id="activity">
- <h1 class="page-title">ACTIVITY <span class="blue">LOG</span></h1>
- <p class="subtitle">A record of actions performed in this browser session.</p>
- <div class="card">
-  <div style="display:flex;justify-content:space-between;align-items:center">
-   <h3>▤ RECENT EVENTS</h3>
-   <button class="btn redbtn" onclick="clearLog()">CLEAR LOG</button>
-  </div>
-  <div id="activityList"><div class="log-row">No activity yet.</div></div>
- </div>
+<h1 class="page-title">AKTIVITÄTS<span class="blue">PROTOKOLL</span></h1>
+<p class="subtitle">Übersicht der Aktionen in dieser Browser-Sitzung.</p>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+<h3>▤ LETZTE EREIGNISSE</h3>
+<button class="btn redbtn" onclick="clearLog()">PROTOKOLL LÖSCHEN</button>
+</div>
+<div id="activityList"><div class="log-row">Noch keine Aktivitäten.</div></div>
+</div>
 </section>
 
-<div class="footer">NEXCRYPT © 2026 · CYBERSECURITY EDUCATION ENVIRONMENT · V2.0</div>
+<div class="footer">NEXCRYPT © 2026 · CYBERSICHERHEITS-LERNUMGEBUNG · VERSION 3.0</div>
 </main>
 
 <script>
-const $ = id => document.getElementById(id);
-let events=0, checks=0, generated="";
-let networkTimer=null;
-let quizIndex=0, quizScore=0;
+const $=id=>document.getElementById(id);
+let events=0,checks=0,generated="",networkTimer=null;
+let quizIndex=0,quizScore=0;
 
 function showPage(id){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
- const page=$(id);
- if(!page)return;
- page.classList.add("active");
- const nav=document.querySelector('.nav[data-page="'+id+'"]');
- if(nav)nav.classList.add("active");
- $("sidebar").classList.remove("open");
- window.scrollTo({top:0,behavior:"smooth"});
- log("Opened "+id.toUpperCase());
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+if(!$(id))return;
+$(id).classList.add("active");
+const nav=document.querySelector('.nav[data-page="'+id+'"]');
+if(nav)nav.classList.add("active");
+$("sidebar").classList.remove("open");
+window.scrollTo({top:0,behavior:"smooth"});
+log("Bereich geöffnet: "+id);
 }
-document.querySelectorAll(".nav").forEach(btn=>{
- btn.addEventListener("click",()=>showPage(btn.dataset.page));
-});
+document.querySelectorAll(".nav").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
 function toggleMenu(){$("sidebar").classList.toggle("open")}
-function clock(){
- $("clock").textContent=new Date().toLocaleTimeString("de-DE");
-}
+function clock(){$("clock").textContent=new Date().toLocaleTimeString("de-DE")}
 setInterval(clock,1000);clock();
 
 function log(message){
- events++;
- $("eventCount").textContent=events;
- const list=$("activityList");
- if(list.querySelector(".log-row")?.textContent==="No activity yet.")list.innerHTML="";
- const row=document.createElement("div");
- row.className="log-row";
- const time=document.createElement("span");
- time.textContent=new Date().toLocaleTimeString("de-DE");
- row.append(time,document.createTextNode(message));
- list.prepend(row);
+events++;$("eventCount").textContent=events;
+const list=$("activityList");
+if(list.textContent==="Noch keine Aktivitäten.")list.innerHTML="";
+const row=document.createElement("div");row.className="log-row";
+const time=document.createElement("span");time.textContent=new Date().toLocaleTimeString("de-DE");
+row.append(time,document.createTextNode(message));list.prepend(row);
 }
-function checked(){
- checks++;
- $("checkCount").textContent=checks;
-}
+function checked(){checks++;$("checkCount").textContent=checks}
 function clearLog(){
- $("activityList").innerHTML='<div class="log-row">No activity yet.</div>';
- events=0;$("eventCount").textContent="0";
- log("Activity log cleared");
+$("activityList").innerHTML='<div class="log-row">Noch keine Aktivitäten.</div>';
+events=0;$("eventCount").textContent="0";log("Protokoll gelöscht");
 }
 function clearResult(resultId,inputId){
- $(resultId).textContent="Cleared.";
- $(inputId).value="";
+$(resultId).textContent="Gelöscht.";$(inputId).value="";
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
 function analyzeIP(){
- const value=$("ipInput").value.trim();
- const out=$("ipResult");
- const parts=value.split(".");
- if(parts.length!==4||parts.some(p=>!/^\d{1,3}$/.test(p)||Number(p)>255)){
-  out.className="result warning";
-  out.textContent="Invalid IPv4 format. Enter four numbers from 0 to 255.";
-  log("IP format check: invalid");return;
- }
- const nums=parts.map(Number);
- let type="Public-range address (not verified as assigned)";
- if(nums[0]===10)type="Private IPv4 range";
- else if(nums[0]===172&&nums[1]>=16&&nums[1]<=31)type="Private IPv4 range";
- else if(nums[0]===192&&nums[1]===168)type="Private IPv4 range";
- else if(nums[0]===127)type="Loopback range";
- else if(nums[0]===169&&nums[1]===254)type="Link-local range";
- else if(nums[0]===0)type="Special-purpose range";
- out.className="result success";
- out.innerHTML="<strong>VALID FORMAT</strong><br>Address: "+escapeHTML(value)+"<br>Classification: "+type+"<br><small>This is a format and range check, not a live IP lookup.</small>";
- checked();log("IPv4 address analyzed");
+const value=$("ipInput").value.trim(),out=$("ipResult"),parts=value.split(".");
+if(parts.length!==4||parts.some(p=>!/^\d{1,3}$/.test(p)||Number(p)>255)){
+out.className="result warning";out.textContent="Ungültiges IPv4-Format. Gib vier Zahlen von 0 bis 255 ein.";return;
+}
+const n=parts.map(Number);let type="Öffentlicher Adressbereich (Zuweisung nicht geprüft)";
+if(n[0]===10)type="Privater IPv4-Bereich";
+else if(n[0]===172&&n[1]>=16&&n[1]<=31)type="Privater IPv4-Bereich";
+else if(n[0]===192&&n[1]===168)type="Privater IPv4-Bereich";
+else if(n[0]===127)type="Rücksprungbereich";
+else if(n[0]===169&&n[1]===254)type="Link-Local-Bereich";
+else if(n[0]===0)type="Sonderadressbereich";
+out.className="result success";
+out.innerHTML="<strong>GÜLTIGES FORMAT</strong><br>Adresse: "+escapeHTML(value)+"<br>Einordnung: "+type+"<br><small>Nur Format- und Bereichsprüfung, keine Live-IP-Abfrage.</small>";
+checked();log("IPv4-Adresse analysiert");
 }
 
 function togglePassword(){
- const input=$("pwInput");
- input.type=input.type==="password"?"text":"password";
+const p=$("pwInput");p.type=p.type==="password"?"text":"password";
 }
 function checkPassword(){
- const p=$("pwInput").value;
- if(!p){$("pwResult").textContent="Enter a test password first.";return}
- let score=0;
- if(p.length>=12)score++;
- if(p.length>=16)score++;
- if(/[a-z]/.test(p)&&/[A-Z]/.test(p))score++;
- if(/[0-9]/.test(p))score++;
- if(/[^A-Za-z0-9]/.test(p))score++;
- const labels=["Very weak","Weak","Moderate","Good","Strong","Very strong"];
- $("pwBar").style.width=(score/5*100)+"%";
- $("pwResult").innerHTML="<strong>"+labels[score]+"</strong><br>Length: "+p.length+" characters<br>Strength indicators: "+score+"/5<br><small>A long, unique password or passphrase is important. This simple estimate does not check leaked-password databases.</small>";
- checked();log("Password strength demo completed");
+const p=$("pwInput").value;
+if(!p){$("pwResult").textContent="Gib zuerst ein Testpasswort ein.";return}
+let s=0;
+if(p.length>=12)s++;if(p.length>=16)s++;
+if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;
+if(/[0-9]/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;
+const names=["Sehr schwach","Schwach","Mittel","Gut","Stark","Sehr stark"];
+$("pwBar").style.width=(s/5*100)+"%";
+$("pwResult").innerHTML="<strong>"+names[s]+"</strong><br>Länge: "+p.length+" Zeichen<br>Stärkemerkmale: "+s+"/5<br><small>Eine lange, einzigartige Passphrase ist wichtig. Diese einfache Prüfung gleicht keine Datenlecks ab.</small>";
+checked();log("Passwort-Stärke geprüft");
 }
 function generatePassword(){
- let length=Number($("pwLength").value);
- if(!Number.isInteger(length)||length<12||length>40){
-  $("generated").textContent="Choose a length from 12 to 40.";return;
- }
- const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_?";
- const bytes=new Uint32Array(length);
- crypto.getRandomValues(bytes);
- generated=Array.from(bytes,b=>chars[b%chars.length]).join("");
- $("generated").textContent=generated;
- log("Random example password generated");
+let length=Number($("pwLength").value);
+if(!Number.isInteger(length)||length<12||length>40){
+$("generated").textContent="Wähle eine Länge zwischen 12 und 40.";return}
+const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*+-_?";
+const bytes=new Uint32Array(length);crypto.getRandomValues(bytes);
+generated=Array.from(bytes,b=>chars[b%chars.length]).join("");
+$("generated").textContent=generated;log("Zufälliges Beispielpasswort erstellt");
 }
 function copyGenerated(){
- if(!generated){$("generated").textContent="Generate a password first.";return}
- if(navigator.clipboard&&navigator.clipboard.writeText){
-  navigator.clipboard.writeText(generated).then(()=>{$("generated").textContent="Copied to clipboard: "+generated}).catch(()=>{$("generated").textContent=generated+" (Select and copy manually.)"});
- }else $("generated").textContent=generated+" (Select and copy manually.)";
+if(!generated){$("generated").textContent="Erstelle zuerst ein Passwort.";return}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(generated).then(()=>{$("generated").textContent="Passwort kopiert: "+generated}).catch(()=>{$("generated").textContent=generated+" (Bitte manuell kopieren.)"});
+}else $("generated").textContent=generated+" (Bitte manuell kopieren.)";
 }
 
 function analyzeWebsite(){
- let raw=$("urlInput").value.trim();
- const out=$("urlResult");
- if(!raw){out.textContent="Enter a website address.";return}
- let url;
- try{url=new URL(raw.includes("://")?raw:"https://"+raw)}
- catch(e){out.className="result warning";out.textContent="The URL could not be understood.";return}
- if(!["http:","https:"].includes(url.protocol)){
-  out.className="result warning";out.textContent="Only HTTP and HTTPS addresses are supported.";return;
- }
- const https=url.protocol==="https:";
- const host=url.hostname;
- const suspicious=host.includes("@")||host.split(".").some(x=>x.startsWith("xn--"));
- out.className="result "+(https&&!suspicious?"success":"warning");
- out.innerHTML="<strong>"+(https?"HTTPS ENABLED":"HTTP ONLY")+"</strong><br>Hostname: "+escapeHTML(host)+"<br>Protocol: "+escapeHTML(url.protocol)+"<br>Port: "+(url.port||"Default")+"<br>Path: "+escapeHTML(url.pathname)+"<br>Hostname note: "+(suspicious?"Check this hostname carefully.":"No obvious hostname pattern flagged.")+"<br><small>This is a local URL inspection, not a malware or vulnerability scan.</small>";
- checked();log("Website URL analyzed");
+let raw=$("urlInput").value.trim(),out=$("urlResult");
+if(!raw){out.textContent="Gib eine Webseitenadresse ein.";return}
+let url;try{url=new URL(raw.includes("://")?raw:"https://"+raw)}
+catch(e){out.className="result warning";out.textContent="Die Internetadresse konnte nicht erkannt werden.";return}
+if(!["http:","https:"].includes(url.protocol)){
+out.className="result warning";out.textContent="Nur HTTP- und HTTPS-Adressen werden unterstützt.";return}
+const https=url.protocol==="https:",host=url.hostname;
+const suspicious=host.split(".").some(x=>x.startsWith("xn--"));
+out.className="result "+(https&&!suspicious?"success":"warning");
+out.innerHTML="<strong>"+(https?"HTTPS AKTIV":"NUR HTTP")+"</strong><br>Domain: "+escapeHTML(host)+"<br>Protokoll: "+escapeHTML(url.protocol)+"<br>Port: "+(url.port||"Standard")+"<br>Pfad: "+escapeHTML(url.pathname)+"<br>Hinweis: "+(suspicious?"Ungewöhnliche Domain-Schreibweise. Bitte genau prüfen.":"Kein offensichtliches Domain-Muster erkannt.")+"<br><small>Keine echte Malware- oder Schwachstellenprüfung.</small>";
+checked();log("Webseitenadresse analysiert");
 }
-
 function encodeBase64(){
- const value=$("baseInput").value;
- try{
-  const bytes=new TextEncoder().encode(value);
-  let binary="";
-  bytes.forEach(b=>binary+=String.fromCharCode(b));
-  $("baseResult").textContent=btoa(binary);
-  log("Base64 encoding completed");
- }catch(e){$("baseResult").textContent="Could not encode this text."}
+try{
+const bytes=new TextEncoder().encode($("baseInput").value);
+let binary="";bytes.forEach(b=>binary+=String.fromCharCode(b));
+$("baseResult").textContent=btoa(binary);log("Base64-Kodierung durchgeführt");
+}catch(e){$("baseResult").textContent="Kodierung nicht möglich."}
 }
 function decodeBase64(){
- try{
-  const binary=atob($("baseInput").value.trim());
-  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-  $("baseResult").textContent=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
-  log("Base64 decoding completed");
- }catch(e){$("baseResult").textContent="Invalid Base64 or unsupported text."}
+try{
+const binary=atob($("baseInput").value.trim());
+const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+$("baseResult").textContent=new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+log("Base64-Dekodierung durchgeführt");
+}catch(e){$("baseResult").textContent="Ungültiges Base64 oder nicht unterstützter Text."}
 }
 async function makeHash(){
- const value=$("hashInput").value;
- if(!value){$("hashResult").textContent="Enter example text first.";return}
- if(!crypto.subtle){$("hashResult").textContent="SHA-256 is unavailable in this browser context. Try a secure HTTPS page.";return}
- const data=new TextEncoder().encode(value);
- const hash=await crypto.subtle.digest("SHA-256",data);
- $("hashResult").textContent=Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,"0")).join("");
- checked();log("SHA-256 hash generated");
+const value=$("hashInput").value;
+if(!value){$("hashResult").textContent="Gib zuerst einen Beispieltext ein.";return}
+if(!crypto.subtle){$("hashResult").textContent="SHA-256 ist hier nicht verfügbar. Öffne die Seite über HTTPS.";return}
+const data=new TextEncoder().encode(value);
+const hash=await crypto.subtle.digest("SHA-256",data);
+$("hashResult").textContent=Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,"0")).join("");
+checked();log("SHA-256-Hash erstellt");
 }
 
 function terminalPrint(text,cls=""){
- const line=document.createElement("div");
- if(cls)line.className=cls;
- line.textContent=text;
- $("terminalOutput").append(line);
- $("terminalOutput").scrollTop=$("terminalOutput").scrollHeight;
+const line=document.createElement("div");if(cls)line.className=cls;
+line.textContent=text;$("terminalOutput").append(line);
+$("terminalOutput").scrollTop=$("terminalOutput").scrollHeight;
 }
 function runCommand(){
- const input=$("terminalInput");
- const cmd=input.value.trim().toLowerCase();
- if(!cmd)return;
- terminalPrint("nexcrypt@demo:~$ "+cmd,"prompt");
- input.value="";
- const commands={
-  help:"Commands: help, about, status, tools, security, date, clear",
-  about:"NEXCRYPT is a browser-based cybersecurity learning environment.",
-  status:"Browser demo status: ONLINE. No remote system access.",
-  tools:"IP Analyzer | Password Lab | Website Analyzer | Encryption Lab | Network Monitor",
-  security:"Tip: use unique passwords, enable 2FA and keep software updated.",
-  date:"Local date: "+new Date().toLocaleString("de-DE")
- };
- if(cmd==="clear")$("terminalOutput").innerHTML="";
- else terminalPrint(commands[cmd]||"Unknown command. Type help for available commands.");
- log("Terminal command: "+cmd);
+const input=$("terminalInput"),cmd=input.value.trim().toLowerCase();
+if(!cmd)return;
+terminalPrint("nexcrypt@demo:~$ "+cmd,"prompt");input.value="";
+const commands={
+hilfe:"Befehle: hilfe, info, status, werkzeuge, sicherheit, datum, leeren",
+info:"NEXCRYPT ist eine browserbasierte Cybersecurity-Lernumgebung.",
+status:"Demo-Status: ONLINE. Kein Zugriff auf fremde Systeme.",
+werkzeuge:"IP-Analyse | Passwort-Labor | Webseiten-Prüfung | Verschlüsselungs-Labor | Netzwerk-Monitor",
+sicherheit:"Tipp: Nutze einzigartige Passwörter, Zwei-Faktor-Anmeldung und aktuelle Software.",
+datum:"Lokales Datum: "+new Date().toLocaleString("de-DE")
+};
+if(cmd==="leeren")$("terminalOutput").innerHTML="";
+else terminalPrint(commands[cmd]||"Unbekannter Befehl. Gib hilfe ein.");
+log("Terminalbefehl: "+cmd);
 }
 
 function networkDemo(){
- stopNetwork();
- $("networkStatus").textContent="SIMULATION RUNNING";
- $("demoState").textContent="ACTIVE";
- let traffic=0;
- $("networkResult").textContent="Starting simulated network activity...";
- networkTimer=setInterval(()=>{
-  traffic+=Math.floor(Math.random()*90)+10;
-  $("traffic").textContent=traffic+" KB";
-  $("networkResult").textContent="Demo traffic: "+traffic+" KB · 5 simulated nodes active.";
- },700);
- log("Network simulation started");
+stopNetwork();$("networkStatus").textContent="SIMULATION LÄUFT";
+$("demoState").textContent="AKTIV";let traffic=0;
+$("networkResult").textContent="Simulierte Netzwerkaktivität wird gestartet ...";
+networkTimer=setInterval(()=>{
+traffic+=Math.floor(Math.random()*90)+10;
+$("traffic").textContent=traffic+" KB";
+$("networkResult").textContent="Simulierter Datenverkehr: "+traffic+" KB · 5 Demo-Knoten aktiv.";
+},700);
+log("Netzwerk-Demo gestartet");
 }
 function stopNetwork(){
- if(networkTimer)clearInterval(networkTimer);
- networkTimer=null;
- $("networkStatus").textContent="DEMO READY";
- $("demoState").textContent="IDLE";
- $("networkResult").textContent="Simulation stopped.";
+if(networkTimer)clearInterval(networkTimer);
+networkTimer=null;
+$("networkStatus").textContent="DEMO BEREIT";
+$("demoState").textContent="INAKTIV";
+$("networkResult").textContent="Simulation gestoppt.";
 }
-
 const phoneTopics={
- lock:"Use a long, unique device passcode. Avoid sharing it and do not reuse it for other accounts.",
- updates:"Install operating system and security updates when available. Updates often fix known security issues.",
- face:"Biometric features can make unlocking convenient. Keep your backup passcode private and secure.",
- privacy:"Review which apps can access your location, camera, microphone, contacts and photos.",
- icloud:"Use a unique account password and enable two-factor authentication. Review account recovery options.",
- lost:"Learn how your device's official Find My feature can help locate or protect a lost device.",
- apps:"Review app permissions and remove access that an app does not need.",
- play:"Prefer trusted app stores. Check the developer, reviews and requested permissions before installing.",
- account:"Use a unique account password, two-factor authentication and current recovery details.",
- find:"Learn about Google's official lost-device tools and keep your account recovery information current."
+lock:"Nutze einen langen, einzigartigen Gerätecode. Teile ihn nicht und verwende ihn nicht für andere Konten.",
+updates:"Installiere verfügbare Betriebssystem- und Sicherheitsupdates. Sie schließen oft bekannte Sicherheitslücken.",
+face:"Biometrische Funktionen erleichtern das Entsperren. Bewahre deinen Ersatzcode sicher auf.",
+privacy:"Prüfe, welche Apps auf Standort, Kamera, Mikrofon, Kontakte und Fotos zugreifen dürfen.",
+icloud:"Nutze ein einzigartiges Kontopasswort und aktiviere die Zwei-Faktor-Authentifizierung.",
+lost:"Informiere dich über die offizielle Funktion „Wo ist?“, um ein verlorenes Gerät zu schützen.",
+apps:"Prüfe App-Berechtigungen und entferne Zugriffe, die eine App nicht benötigt.",
+play:"Nutze vertrauenswürdige App-Stores und prüfe Entwickler, Bewertungen und Berechtigungen.",
+account:"Schütze dein Konto mit einem einzigartigen Passwort und Zwei-Faktor-Authentifizierung.",
+find:"Informiere dich über die offiziellen Google-Funktionen zum Finden verlorener Geräte."
 };
 function phoneCheck(device,topic){
- const out=$(device+"Result");
- out.className="result success";
- out.innerHTML="<strong>"+topic.toUpperCase()+"</strong><br>"+phoneTopics[topic]+"<br><br><span class='tag'>EDUCATIONAL TIP</span>";
- log(device+" security topic: "+topic);
+const out=$(device+"Result");out.className="result success";
+out.innerHTML="<strong>"+topic.toUpperCase()+"</strong><br>"+phoneTopics[topic]+"<br><br><span class='tag'>SICHERHEITSTIPP</span>";
+log(device+"-Sicherheitsthema: "+topic);
 }
 function runPhoneChecklist(device){
- const topics=device==="iphone"?["lock","updates","face","privacy","icloud","lost"]:["lock","updates","apps","play","account","find"];
- const names={lock:"Screen lock",updates:"Software updates",face:"Biometric security",privacy:"Privacy permissions",icloud:"Account and backup",lost:"Lost-device protection",apps:"App permissions",play:"App safety",account:"Account security",find:"Find-device feature"};
- let html="<strong>YOUR SECURITY CHECKLIST</strong><br>Review each item on your own device:";
- topics.forEach(t=>{
-  html+="<br><label style='display:block;margin:10px 0;color:#b9cddd'><input type='checkbox' style='width:auto;margin-right:8px'>"+names[t]+"</label>";
- });
- html+="<small>Tick each item after checking it yourself in your device settings. This page cannot read those settings.</small>";
- $(device+"Result").className="result";
- $(device+"Result").innerHTML=html;
- checked();log(device+" interactive checklist opened");
+const topics=device==="iphone"?["lock","updates","face","privacy","icloud","lost"]:["lock","updates","apps","play","account","find"];
+const names={lock:"Gerätesperre",updates:"Software-Updates",face:"Biometrische Sicherheit",privacy:"Datenschutz-Berechtigungen",icloud:"Konto und Sicherung",lost:"Schutz bei Verlust",apps:"App-Berechtigungen",play:"App-Sicherheit",account:"Kontosicherheit",find:"Gerät finden"};
+let html="<strong>DEINE SICHERHEITS-CHECKLISTE</strong><br>Prüfe jeden Punkt auf deinem eigenen Gerät:";
+topics.forEach(t=>{html+="<label style='display:block;margin:10px 0;color:#b9cddd'><input type='checkbox' style='width:auto;margin-right:8px'>"+names[t]+"</label>"});
+html+="<small>Hake einen Punkt ab, nachdem du ihn selbst in deinen Geräteeinstellungen geprüft hast. Diese Webseite kann die Einstellungen nicht auslesen.</small>";
+$(device+"Result").className="result";$(device+"Result").innerHTML=html;
+checked();log(device+"-Sicherheitscheck geöffnet");
 }
 
 const questions=[
- {q:"What does HTTPS mainly help protect?",a:["The connection between browser and website","Your phone battery","The website from all attacks"],correct:0,why:"HTTPS encrypts data in transit between your browser and the website."},
- {q:"What is two-factor authentication?",a:["Two passwords on one note","An additional verification step","A faster internet connection"],correct:1,why:"2FA adds another verification factor to an account login."},
- {q:"What should you do with a suspicious email link?",a:["Click it quickly","Forward it to everyone","Avoid clicking and verify the sender"],correct:2,why:"Check the sender and use the official website or app instead."},
- {q:"What makes a password safer?",a:["Reusing one password everywhere","A long, unique password","Using your birthday"],correct:1,why:"Long, unique passwords reduce the risk of account reuse attacks."},
- {q:"What is phishing?",a:["A trick to steal information","A type of phone charger","A computer screen setting"],correct:0,why:"Phishing uses deceptive messages or websites to trick people."}
+{q:"Was schützt HTTPS hauptsächlich?",a:["Die Verbindung zwischen Browser und Webseite","Deinen Handy-Akku","Die Webseite vor jedem Angriff"],c:0,w:"HTTPS verschlüsselt Daten während der Übertragung."},
+{q:"Was bedeutet Zwei-Faktor-Authentifizierung?",a:["Zwei Passwörter auf einem Zettel","Ein zusätzlicher Bestätigungsschritt","Eine schnellere Internetverbindung"],c:1,w:"Eine zweite Bestätigung ergänzt die normale Anmeldung."},
+{q:"Was solltest du bei einer verdächtigen E-Mail tun?",a:["Den Link sofort öffnen","Sie an alle weiterleiten","Nicht klicken und den Absender prüfen"],c:2,w:"Prüfe den Absender und nutze lieber die offizielle Webseite."},
+{q:"Was macht ein Passwort sicherer?",a:["Dasselbe Passwort überall nutzen","Ein langes, einzigartiges Passwort","Das eigene Geburtsdatum"],c:1,w:"Lange, einzigartige Passwörter reduzieren Risiken durch Wiederverwendung."},
+{q:"Was ist Phishing?",a:["Ein Trick zum Stehlen von Informationen","Ein Handy-Ladegerät","Eine Bildschirmeinstellung"],c:0,w:"Phishing nutzt täuschende Nachrichten oder Webseiten."}
 ];
 function renderQuestion(){
- const q=questions[quizIndex];
- $("quizTitle").textContent="QUESTION "+(quizIndex+1)+" / "+questions.length;
- $("quizQuestion").textContent=q.q;
- $("quizOptions").innerHTML="";
- q.a.forEach((a,i)=>{
-  const b=document.createElement("button");
-  b.className="quiz-option";b.textContent=a;
-  b.onclick=()=>answerQuestion(i);
-  $("quizOptions").append(b);
- });
- $("quizResult").textContent="Choose an answer.";
+const q=questions[quizIndex];$("quizTitle").textContent="FRAGE "+(quizIndex+1)+" / "+questions.length;
+$("quizQuestion").textContent=q.q;$("quizOptions").innerHTML="";
+q.a.forEach((a,i)=>{
+const b=document.createElement("button");b.className="quiz-option";b.textContent=a;
+b.onclick=()=>answerQuestion(i);$("quizOptions").append(b);
+});
+$("quizResult").textContent="Wähle eine Antwort.";
 }
 function answerQuestion(i){
- const q=questions[quizIndex];
- const buttons=$("quizOptions").querySelectorAll("button");
- buttons.forEach(b=>b.disabled=true);
- if(i===q.correct){
-  quizScore++;
-  $("quizResult").innerHTML="<strong class='green'>CORRECT!</strong><br>"+q.why;
- }else $("quizResult").innerHTML="<strong class='red'>NOT QUITE.</strong><br>"+q.why;
- $("quizScore").innerHTML=quizScore+' <small>correct answers</small>';
- log("Academy quiz question answered");
+const q=questions[quizIndex];
+$("quizOptions").querySelectorAll("button").forEach(b=>b.disabled=true);
+if(i===q.c){quizScore++;$("quizResult").innerHTML="<strong class='green'>RICHTIG!</strong><br>"+q.w}
+else $("quizResult").innerHTML="<strong class='red'>LEIDER FALSCH.</strong><br>"+q.w;
+$("quizScore").innerHTML=quizScore+' <small>richtige Antworten</small>';
+log("Quizfrage beantwortet");
 }
 function nextQuestion(){
- quizIndex=(quizIndex+1)%questions.length;
- if(quizIndex===0)quizScore=0;
- renderQuestion();
+quizIndex=(quizIndex+1)%questions.length;
+if(quizIndex===0)quizScore=0;
+renderQuestion();
 }
 renderQuestion();
 </script>
