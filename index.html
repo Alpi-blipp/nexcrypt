@@ -4,58 +4,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXCRYPT | Cybersecurity Center</title>
+<title>NEXCRYPT | Cyber Control Center</title>
 
 <style>
+:root{
+ --blue:#078bff;
+ --red:#ff174c;
+ --bg:#030509;
+ --panel:#0a101a;
+ --text:#edf5ff;
+ --muted:#8293aa;
+}
 *{box-sizing:border-box}
 body{
  margin:0;
- background:#080b13;
- color:#edf3ff;
+ background:var(--bg);
+ color:var(--text);
  font-family:Arial,sans-serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ background:
+ radial-gradient(ellipse at 10% 20%,#0754a51c,transparent 35%),
+ radial-gradient(ellipse at 90% 70%,#e000301c,transparent 35%);
+}
+.lightning{
+ position:fixed;
+ width:2px;
+ height:250px;
+ background:linear-gradient(transparent,var(--blue),white,var(--blue),transparent);
+ opacity:.35;
+ filter:drop-shadow(0 0 8px var(--blue));
+ transform:rotate(35deg);
+ animation:flash 5s infinite;
+ pointer-events:none;
+ z-index:0;
+}
+.lightning.red{
+ background:linear-gradient(transparent,var(--red),white,var(--red),transparent);
+ filter:drop-shadow(0 0 8px var(--red));
+ animation-delay:2s;
+}
+@keyframes flash{
+ 0%,88%,92%,100%{opacity:0}
+ 89%,91%{opacity:.55}
 }
 header{
  height:75px;
- background:#0d1422;
- border-bottom:1px solid #1c3150;
  display:flex;
  align-items:center;
  justify-content:space-between;
  padding:0 25px;
+ background:#070b12eF;
+ border-bottom:1px solid #087dff55;
+ box-shadow:0 3px 25px #007bff15;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
 .logo{
- font-size:27px;
+ font-size:28px;
  font-weight:900;
- color:#2995ff;
- letter-spacing:3px;
+ letter-spacing:4px;
+ color:#168fff;
+ text-shadow:0 0 10px #078bff,0 0 25px #078bff88;
 }
-.status{color:#49dda0;font-size:12px}
+.logo span{color:#ff174c;text-shadow:0 0 15px #ff174c}
+.status{
+ color:#50e6a3;
+ font-size:11px;
+ letter-spacing:1px;
+}
 .layout{display:flex;min-height:calc(100vh - 75px)}
 nav{
  width:245px;
- background:#0c1220;
- border-right:1px solid #1c3150;
- padding:20px 12px;
+ flex-shrink:0;
+ background:#080d16;
+ border-right:1px solid #087dff38;
+ padding:22px 13px;
+ z-index:2;
+}
+.navtitle{
+ color:#536b88;
+ font-size:10px;
+ letter-spacing:3px;
+ padding:10px;
 }
 nav button{
+ display:block;
  width:100%;
  padding:14px;
  margin-bottom:7px;
  background:transparent;
- border:0;
+ border:1px solid transparent;
  border-radius:9px;
- color:#aab8d0;
+ color:#aabbd1;
  text-align:left;
  cursor:pointer;
- font-size:14px;
+ font-size:13px;
+ transition:.2s;
 }
 nav button:hover,nav button.active{
- background:#142a49;
- color:#55aaff;
+ color:white;
+ background:linear-gradient(90deg,#087dff25,#ff174c12);
+ border-color:#087dff75;
+ box-shadow:inset 3px 0 #078bff,0 0 15px #078bff15;
 }
-main{flex:1;padding:30px;min-width:0}
-h1{font-size:30px;margin-top:0}
-.sub{color:#8799b4;line-height:1.6}
+main{
+ flex:1;
+ padding:35px;
+ min-width:0;
+ position:relative;
+ z-index:1;
+}
+h1{
+ font-size:32px;
+ letter-spacing:1px;
+ margin:0 0 10px;
+ text-shadow:0 0 18px #078bff33;
+}
+.sub{color:var(--muted);font-size:13px;line-height:1.6}
+.hero{
+ padding:30px;
+ border:1px solid #087dff66;
+ border-radius:16px;
+ background:linear-gradient(120deg,#0b1729,#0b0c14 60%,#250b18);
+ box-shadow:0 0 35px #078bff13, inset 0 0 25px #ff174c08;
+ margin-bottom:25px;
+ position:relative;
+ overflow:hidden;
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ right:-80px;top:-100px;
+ width:250px;height:250px;
+ border:1px solid #ff174c66;
+ border-radius:50%;
+ box-shadow:0 0 35px #ff174c44;
+}
+.hero h2{color:#69baff;font-size:26px}
+.hero strong{color:#ff4569}
 .grid{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
@@ -63,67 +157,103 @@ h1{font-size:30px;margin-top:0}
  margin-top:25px;
 }
 .card{
- background:#101a2b;
- border:1px solid #203957;
+ background:linear-gradient(145deg,#101927,#080d16);
+ border:1px solid #1c4169;
  border-radius:13px;
- padding:20px;
- min-height:145px;
- transition:.2s;
+ padding:22px;
+ min-height:150px;
+ cursor:pointer;
+ transition:.25s;
+ position:relative;
+ overflow:hidden;
+}
+.card:before{
+ content:"";
+ position:absolute;
+ left:0;top:0;width:3px;height:100%;
+ background:var(--blue);
+ box-shadow:0 0 15px var(--blue);
+}
+.card:nth-child(even):before{
+ background:var(--red);
+ box-shadow:0 0 15px var(--red);
 }
 .card:hover{
- border-color:#2995ff;
- transform:translateY(-3px);
+ transform:translateY(-5px);
+ border-color:#078bff;
+ box-shadow:0 0 25px #078bff35;
 }
-.card h3{color:#55aaff;margin-top:0}
-.card p{color:#a5b4cb;font-size:13px;line-height:1.5}
+.card h3{color:#70baff;margin-top:0;font-size:16px}
+.card p{color:#9eafc5;font-size:12px;line-height:1.6}
+.card .symbol{font-size:24px;margin-bottom:12px}
 .panel{
- background:#101a2b;
- border:1px solid #203957;
+ background:linear-gradient(145deg,#101927,#080d16);
+ border:1px solid #24476e;
  border-radius:14px;
- padding:22px;
+ padding:24px;
  margin-top:20px;
+ box-shadow:0 0 25px #078bff0b;
 }
-input,textarea{
+input,textarea,select{
  width:100%;
- padding:13px;
- background:#080e19;
+ padding:14px;
+ background:#050a12;
  color:white;
- border:1px solid #29446a;
+ border:1px solid #315078;
  border-radius:8px;
- margin:10px 0;
+ margin:10px 0 15px;
+ outline:none;
 }
-textarea{min-height:100px}
+input:focus,textarea:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 12px #078bff44;
+}
+textarea{min-height:110px;resize:vertical}
 .action{
- background:#147fe8;
+ background:linear-gradient(110deg,#087dff,#0752a5);
  color:white;
- border:0;
- padding:12px 18px;
+ border:1px solid #4aabff;
+ padding:12px 19px;
  border-radius:8px;
  cursor:pointer;
  margin:5px 5px 5px 0;
+ box-shadow:0 0 15px #078bff35;
 }
-.action:hover{background:#3199ff}
+.action:hover{filter:brightness(1.25)}
 .result{
- color:#65b5ff;
+ color:#66baff;
  white-space:pre-wrap;
  overflow-wrap:anywhere;
  margin-top:15px;
+ line-height:1.6;
 }
 .tabs{display:flex;gap:10px;flex-wrap:wrap}
 .tabs button{
- background:#17263d;
+ background:#101a2b;
  color:white;
- border:1px solid #29446a;
- padding:12px 18px;
+ border:1px solid #315078;
+ padding:12px 20px;
  border-radius:8px;
  cursor:pointer;
 }
-.tabs button.active{background:#147fe8}
+.tabs button.active{
+ background:#075cb9;
+ border-color:#55aaff;
+ box-shadow:0 0 15px #078bff44;
+}
+.stat{
+ background:#0b1524;
+ border:1px solid #1f4168;
+ border-radius:10px;
+ padding:17px;
+}
+.stat strong{display:block;color:#62baff;font-size:22px;margin-bottom:8px}
 footer{
- padding:20px;
- color:#667b99;
- font-size:12px;
+ padding:22px;
+ color:#586d89;
+ font-size:11px;
  text-align:center;
+ border-top:1px solid #182a40;
 }
 @media(max-width:700px){
  .layout{display:block}
@@ -132,23 +262,31 @@ footer{
   display:flex;
   overflow-x:auto;
   padding:10px;
+  border-right:0;
+  border-bottom:1px solid #087dff38;
  }
- nav button{min-width:145px}
+ .navtitle{display:none}
+ nav button{min-width:145px;margin:0 5px}
  main{padding:20px}
+ header{padding:0 15px}
+ .logo{font-size:23px}
 }
 </style>
 </head>
 
 <body>
+<div class="lightning" style="left:15%;top:20%"></div>
+<div class="lightning red" style="right:15%;top:45%"></div>
+<div class="lightning" style="right:40%;top:80%"></div>
 
 <header>
- <div class="logo">NEXCRYPT</div>
+ <div class="logo">NEX<span>CRYPT</span></div>
  <div class="status">● SYSTEM ONLINE</div>
 </header>
 
 <div class="layout">
-
 <nav>
+ <div class="navtitle">MAIN MENU</div>
  <button class="active" onclick="showPage('Dashboard',this)">⌂ Dashboard</button>
  <button onclick="showPage('IP Analyzer',this)">◈ IP Analyzer</button>
  <button onclick="showPage('Password Lab',this)">🔐 Password Lab</button>
@@ -156,145 +294,124 @@ footer{
  <button onclick="showPage('Encryption Lab',this)">⌘ Encryption Lab</button>
  <button onclick="showPage('Terminal',this)">▣ Terminal</button>
  <button onclick="showPage('Network Monitor',this)">⌁ Network Monitor</button>
- <button onclick="showPage('Code Trends',this)">▤ PIN Trends</button>
+ <div class="navtitle">MOBILE SECURITY</div>
+ <button onclick="showPage('iPhone Security',this)"> iPhone Security</button>
+ <button onclick="showPage('Android Security',this)">◉ Android Security</button>
 </nav>
 
 <main id="content"></main>
-
 </div>
 
-<footer>
-NEXCRYPT © 2026 | Cybersecurity Education Center
-</footer>
+<footer>NEXCRYPT © 2026 | CYBERSECURITY CONTROL CENTER</footer>
 
 <script>
-
 const content=document.getElementById("content");
 
 function dashboard(){
 content.innerHTML=`
-<h1>Welcome to NEXCRYPT</h1>
-<p class="sub">Your personal Cybersecurity Control Center.</p>
-
+<div class="hero">
+ <h2>WELCOME TO <strong>NEXCRYPT</strong></h2>
+ <p class="sub">Your next generation Cybersecurity Control Center.</p>
+ <p class="sub">Explore. Analyze. Protect.</p>
+</div>
+<h1>Dashboard</h1>
+<p class="sub">Wähle ein Werkzeug aus, um loszulegen.</p>
 <div class="grid">
-<div class="card"><h3>◈ IP Analyzer</h3><p>IP-Adressen auf gültiges Format überprüfen.</p></div>
-<div class="card"><h3>🔐 Password Lab</h3><p>Passwortsicherheit lokal testen.</p></div>
-<div class="card"><h3>◎ Website Scanner</h3><p>Eigene Webseiten überprüfen.</p></div>
-<div class="card"><h3>⌘ Encryption Lab</h3><p>Texte codieren und decodieren.</p></div>
-<div class="card"><h3>▣ Terminal</h3><p>Cybersecurity-Befehle simulieren.</p></div>
-<div class="card"><h3>⌁ Network Monitor</h3><p>Eine Netzwerk-Demo ansehen.</p></div>
-<div class="card"><h3>iPhone PIN Trends</h3><p>Sicherheitsinformationen für iPhones.</p></div>
-<div class="card"><h3>Android PIN Trends</h3><p>Sicherheitsinformationen für Android.</p></div>
+ ${card("◈","IP Analyzer","IP-Adressen auf gültiges Format prüfen.","IP Analyzer")}
+ ${card("🔐","Password Lab","Passwortsicherheit lokal testen.","Password Lab")}
+ ${card("◎","Website Scanner","Eigene Webseiten grundlegend prüfen.","Website Scanner")}
+ ${card("⌘","Encryption Lab","Texte codieren und decodieren.","Encryption Lab")}
+ ${card("▣","Terminal","Befehle in einer sicheren Simulation ausprobieren.","Terminal")}
+ ${card("⌁","Network Monitor","Eine Netzwerk-Demo ansehen.","Network Monitor")}
+ ${card("","iPhone Security","Sicherheitsinformationen für iPhones.","iPhone Security")}
+ ${card("◉","Android Security","Sicherheitsinformationen für Android.","Android Security")}
 </div>`;
 }
-
+function card(icon,title,desc,page){
+return `<div class="card" onclick="openCard('${page}')">
+<div class="symbol">${icon}</div><h3>${title}</h3><p>${desc}</p>
+</div>`;
+}
+function openCard(page){
+const btn=[...document.querySelectorAll("nav button")].find(b=>b.textContent.includes(page));
+showPage(page,btn||document.querySelector("nav button"));
+}
 function showPage(page,button){
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
+if(button)button.classList.add("active");
 
 if(page==="Dashboard"){dashboard();return;}
 
-let html=`<h1>${page}</h1>
-<p class="sub">NEXCRYPT Cybersecurity Center</p>`;
+let html=`<h1>${page}</h1><p class="sub">NEXCRYPT / CYBERSECURITY CENTER</p>`;
 
 if(page==="IP Analyzer"){
-html+=`
-<div class="panel">
-<h3>IP Address Analyzer</h3>
+html+=`<div class="panel"><h3>IP Address Format Check</h3>
 <input id="ip" placeholder="IPv4-Adresse eingeben">
 <button class="action" onclick="checkIP()">Analysieren</button>
-<p id="result" class="result"></p>
-</div>`;
+<p id="result" class="result"></p></div>`;
 }
-
 if(page==="Password Lab"){
-html+=`
-<div class="panel">
-<h3>Password Security Test</h3>
+html+=`<div class="panel"><h3>Password Security Lab</h3>
 <input id="pw" type="password" placeholder="Testpasswort eingeben">
-<button class="action" onclick="checkPW()">Passwort prüfen</button>
+<button class="action" onclick="checkPW()">Sicherheit prüfen</button>
 <p id="result" class="result"></p>
-<p class="sub">Nur lokale Demo. Bitte keine echten Passwörter eingeben.</p>
+<p class="sub">Verwende nur ein erfundenes Testpasswort, kein echtes Passwort.</p>
 </div>`;
 }
-
 if(page==="Website Scanner"){
-html+=`
-<div class="panel">
-<h3>Website URL Check</h3>
+html+=`<div class="panel"><h3>Website Address Check</h3>
 <input id="url" placeholder="https://deine-eigene-website.de">
 <button class="action" onclick="checkURL()">URL prüfen</button>
 <p id="result" class="result"></p>
-<p class="sub">Prüft das Format und die Verwendung von HTTPS, führt aber keinen echten Sicherheitsscan aus.</p>
+<p class="sub">Prüft die URL-Grundform und HTTPS, kein echter Sicherheitsscan.</p>
 </div>`;
 }
-
 if(page==="Encryption Lab"){
-html+=`
-<div class="panel">
-<h3>Text Converter</h3>
-<textarea id="txt" placeholder="Text eingeben"></textarea>
+html+=`<div class="panel"><h3>Text Converter</h3>
+<textarea id="txt" placeholder="Testtext eingeben"></textarea>
 <button class="action" onclick="encodeText()">Base64 codieren</button>
 <button class="action" onclick="decodeText()">Base64 decodieren</button>
 <p id="result" class="result"></p>
-<p class="sub">Base64 ist keine sichere Verschlüsselung.</p>
+<p class="sub">Base64 ist keine Verschlüsselung.</p>
 </div>`;
 }
-
 if(page==="Terminal"){
-html+=`
-<div class="panel">
-<h3>NEXCRYPT Terminal</h3>
-<input id="command" placeholder="Befehl eingeben">
+html+=`<div class="panel"><h3>NEXCRYPT Simulation Terminal</h3>
+<input id="command" placeholder="help eingeben">
 <button class="action" onclick="terminal()">Ausführen</button>
-<p id="result" class="result">NEXCRYPT Terminal bereit. Tippe help.</p>
-</div>`;
+<p id="result" class="result">Terminal bereit.</p></div>`;
 }
-
 if(page==="Network Monitor"){
-html+=`
-<div class="panel">
-<h3>Network Monitor</h3>
-<p class="result">
-● DEMO SYSTEM ONLINE
-
-Netzwerkstatus: Simulation
-Verbindung: Beispieldaten
-Überwachung: Nicht aktiv
-
-Hier entsteht später eine echte Übersicht
-für ein eigenes Testnetzwerk.
-</p>
-</div>`;
-}
-
-if(page==="Code Trends"){
-html+=`
-<div class="panel">
-<h3>Smartphone PIN Trends</h3>
-<p class="sub">Getrennte Sicherheitsübersichten.</p>
-<div class="tabs">
-<button class="active" onclick="pinTab('iphone',this)">iPhone</button>
-<button onclick="pinTab('android',this)">Android</button>
+html+=`<div class="panel"><h3>Network Monitor</h3>
+<div class="grid">
+<div class="stat"><strong>DEMO</strong>Network status</div>
+<div class="stat"><strong>ONLINE</strong>Simulation</div>
+<div class="stat"><strong>0</strong>Live devices</div>
 </div>
-<div id="pincontent"></div>
+<p class="sub">Dies ist eine Demo. Es werden keine echten Geräte überwacht.</p></div>`;
+}
+if(page==="iPhone Security"||page==="Android Security"){
+const device=page==="iPhone Security"?"iPhone":"Android";
+html+=`<div class="panel">
+<h3>${device} Security Center</h3>
+<div class="grid">
+<div class="stat"><strong>PIN</strong>Wähle eine schwer zu erratende persönliche PIN.</div>
+<div class="stat"><strong>LOCK</strong>Aktiviere die automatische Bildschirmsperre.</div>
+<div class="stat"><strong>UPDATE</strong>Installiere Sicherheitsupdates.</div>
+<div class="stat"><strong>BIOMETRIC</strong>Nutze verfügbare biometrische Schutzfunktionen.</div>
+</div>
+<h3>Sicherheitswissen</h3>
+<p class="sub">Vermeide einfache Zahlenfolgen und persönliche Daten als PIN. Verwende für dein Gerät eine eigene, geheime Kombination.</p>
 </div>`;
 }
-
 content.innerHTML=html;
-
-if(page==="Code Trends"){
-pinTab("iphone",document.querySelector(".tabs button"));
-}
 }
 
 function checkIP(){
 let ip=document.getElementById("ip").value.trim();
 let valid=/^(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)$/.test(ip);
-document.getElementById("result").textContent=
-valid?"Gültiges IPv4-Format erkannt.":"Ungültige IPv4-Adresse.";
+document.getElementById("result").textContent=valid?"Gültiges IPv4-Format erkannt.":"Ungültige IPv4-Adresse.";
 }
-
 function checkPW(){
 let p=document.getElementById("pw").value;
 let score=0;
@@ -303,86 +420,35 @@ if(/[A-Z]/.test(p))score++;
 if(/[a-z]/.test(p))score++;
 if(/[0-9]/.test(p))score++;
 if(/[^A-Za-z0-9]/.test(p))score++;
-
 let labels=["Sehr schwach","Schwach","Ausbaufähig","Gut","Stark","Sehr stark"];
-document.getElementById("result").textContent=
-p.length===0?"Bitte einen Testtext eingeben.":labels[score];
+document.getElementById("result").textContent=p.length===0?"Bitte Testtext eingeben.":labels[score];
 }
-
 function checkURL(){
 try{
 let u=new URL(document.getElementById("url").value);
-document.getElementById("result").textContent=
-u.protocol==="https:"?
-"HTTPS-Adresse erkannt.":"HTTP erkannt. HTTPS wird empfohlen.";
-}catch(e){
-document.getElementById("result").textContent="Ungültige URL.";
+document.getElementById("result").textContent=u.protocol==="https:"?"HTTPS-Adresse erkannt.":"HTTP erkannt – HTTPS empfohlen.";
+}catch(e){document.getElementById("result").textContent="Ungültige URL."}
 }
-}
-
 function encodeText(){
-try{
-document.getElementById("result").textContent=
-btoa(unescape(encodeURIComponent(document.getElementById("txt").value)));
-}catch(e){
-document.getElementById("result").textContent="Fehler beim Codieren.";
+try{document.getElementById("result").textContent=btoa(unescape(encodeURIComponent(document.getElementById("txt").value)));}
+catch(e){document.getElementById("result").textContent="Fehler beim Codieren."}
 }
-}
-
 function decodeText(){
-try{
-document.getElementById("result").textContent=
-decodeURIComponent(escape(atob(document.getElementById("txt").value)));
-}catch(e){
-document.getElementById("result").textContent="Ungültiger Base64-Text.";
+try{document.getElementById("result").textContent=decodeURIComponent(escape(atob(document.getElementById("txt").value)));}
+catch(e){document.getElementById("result").textContent="Ungültiger Base64-Text."}
 }
-}
-
 function terminal(){
 let c=document.getElementById("command").value.trim().toLowerCase();
 let commands={
 help:"Verfügbare Befehle: help, about, status, clear",
-about:"NEXCRYPT Cybersecurity Education Center.",
-status:"SYSTEM ONLINE | TERMINAL DEMO",
+about:"NEXCRYPT Cybersecurity Learning Center.",
+status:"SYSTEM ONLINE | TERMINAL SIMULATION",
 clear:"Terminal bereit."
 };
-document.getElementById("result").textContent=
-commands[c]||"Unbekannter Befehl. Tippe help.";
+document.getElementById("result").textContent=commands[c]||"Unbekannter Befehl. Tippe help.";
 }
-
-function pinTab(type,button){
-document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
-button.classList.add("active");
-
-let name=type==="iphone"?"iPhone":"Android";
-
-document.getElementById("pincontent").innerHTML=`
-<h3>${name} Security Trends</h3>
-<div class="grid">
-<div class="card">
-<h3>PIN-Längen</h3>
-<p>Informationen über vier- und sechsstellige PINs.</p>
-</div>
-<div class="card">
-<h3>Sicherheitsmuster</h3>
-<p>Warum leicht zu erratende Zahlenfolgen riskant sind.</p>
-</div>
-<div class="card">
-<h3>Sicherheits-Tipps</h3>
-<p>Wie man eine persönliche PIN sicher auswählt.</p>
-</div>
-<div class="card">
-<h3>Geräteschutz</h3>
-<p>Biometrie und automatische Bildschirmsperre.</p>
-</div>
-</div>
-<p class="sub">Noch keine echten Nutzungsstatistiken verbunden.</p>
-`;
-}
-
 dashboard();
-
 </script>
-
 </body>
 </html>
+
